@@ -1,0 +1,56 @@
+# Compile l'application Android (APK) à chaque modification, et la publie
+# dans l'onglet « Releases » du dépôt, prête à télécharger sur un téléphone.
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Installer et compiler la version web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Créer le projet Android (Capacitor)
+        run: |
+          [ -d android ] || npx cap add android
+          npx cap sync android
+
+      - name: Compiler l'APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/collecteur-lacs1.apk"
+
+      - name: Publier l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="v1.0.${{ github.run_number }}"
+          gh release create "$VERSION" collecteur-lacs1.apk \
+            --title "Collecteur Lacs 1 $VERSION" \
+            --notes "Version de test (APK non signé pour le Play Store). À installer en autorisant les sources inconnues." \
+            --latest

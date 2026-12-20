@@ -1,0 +1,6 @@
+{
+  "appId": "tg.lacs1.collecteur",
+  "appName": "Collecteur Lacs 1",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
