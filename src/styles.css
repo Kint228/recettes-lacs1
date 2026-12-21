@@ -80,3 +80,5 @@ button:disabled { opacity: 0.5; }
 .connexion form { text-align: left; margin-top: 1.5rem; }
 .connexion-logo { width: 84px; height: 84px; }
 .choix-mdp { text-align: left; } .choix-mdp h1 { text-align: center; } .choix-mdp > .discret { text-align: center; margin-bottom: 1.2rem; }
+.solde-total { text-align: center; border-top: 5px solid var(--vert); } .solde-total.du { border-top-color: var(--rouge); }
+.ligne.statique { cursor: default; } li.ligne { list-style: none; }

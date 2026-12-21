@@ -6,7 +6,7 @@ Logiciel de collecte des taxes non fiscales de la commune des Lacs 1 (Aného). U
 | --- | --- | --- |
 | Collecteur | Collecteurs et régie, sur téléphone, avec ou sans réseau | `index.html` (et l'APK Android) |
 | Supervision | Régie, service finance, receveur, maire, comité de suivi, sur ordinateur | `supervision.html` |
-| Espace contribuable | Les contribuables, avec leur identifiant et un code secret | à venir |
+| Espace contribuable | Les contribuables, avec leur identifiant et un code secret | `contribuable.html` |
 
 ## Supervision
 
@@ -22,6 +22,16 @@ Logiciel de collecte des taxes non fiscales de la commune des Lacs 1 (Aného). U
 | Journal | 300 dernières opérations sensibles | lecture : maire, finance, receveur, comité |
 
 Les droits sont appliqués par la base de données elle même ; l'interface ne fait que masquer les boutons inutiles.
+
+## Espace contribuable
+
+Consultation seule : reste à payer, avis, paiements et numéros de reçu. Pas de compte ni de mot de passe.
+
+1. La régie ou le service finance ouvre la fiche du contribuable dans la supervision et clique sur « Émettre un code d'accès ».
+2. Le code à 6 chiffres s'affiche une seule fois. Il est remis en main propre avec l'identifiant (L1-…). La base n'en garde qu'une empreinte.
+3. Le contribuable ouvre `contribuable.html`, saisit son identifiant et son code.
+
+Protection : 5 codes faux de suite bloquent l'accès une heure ; 20 essais ratés le bloquent jusqu'à l'émission d'un nouveau code par la régie. Un identifiant inconnu et un mauvais code donnent le même message.
 
 ## Application collecteur
 
@@ -76,6 +86,7 @@ npm run build      # version de production dans dist/
 npm run preview    # sert dist/ sur http://localhost:4173
 python3 tests/e2e.py               # test de l'application collecteur (faux serveur Supabase)
 python3 tests/e2e_supervision.py   # test de la supervision, rôle par rôle
+python3 tests/e2e_contribuable.py  # test de l'espace contribuable
 ```
 
 Le schéma de la base est dans `supabase/migrations/`, dans l'ordre d'application.

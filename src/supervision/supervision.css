@@ -98,3 +98,4 @@ td > .lien-inline:first-child { margin-left: 0; }
 }
 .fiche-entete h2 { font-size: 1.35rem; margin-bottom: 0.2rem; }
 .choix-mdp { display: flex; flex-direction: column; gap: 0.9rem; text-align: left; } .choix-mdp h1, .choix-mdp > .discret { text-align: center; }
+.code-emis { font-family: ui-monospace, Menlo, monospace; font-size: 2.4rem; font-weight: 800; letter-spacing: 0.3em; text-align: center; background: var(--vert-clair); color: var(--vert); border-radius: 12px; padding: 0.8rem; margin: 0.4rem 0; }

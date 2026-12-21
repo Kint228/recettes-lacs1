@@ -38,7 +38,8 @@ def serveur(route: Route):
         etat["appels"].append((nom, json.loads(r.post_data or "{}")))
         reponses = {"statistiques": D["stats"], "annuler_paiement": None, "traiter_anomalie": None, "generer_avis": 10, "appliquer_penalites": 7,
                     "enregistrer_versement": [{"versement_id": "v", "montant_attendu": 5000, "ecart": -500}],
-                    "creer_contribuable": [{"contribuable_id": "n", "identifiant": "L1-000011"}]}
+                    "creer_contribuable": [{"contribuable_id": "n", "identifiant": "L1-000011"}],
+                    "etat_acces_contribuable": [], "emettre_code_contribuable": "483920"}
         return rep(route, reponses.get(nom))
     for vue, cle in [("v_paiements_detail", "paiements"), ("v_situation_avis", "situation"), ("contribuables", "contribuables"),
                      ("cantons", "cantons"), ("types_recette", "recettes"), ("v_caisses", "caisses")]:
@@ -109,6 +110,11 @@ with sync_playwright() as p:
     page.locator(".tableau tbody tr button.lien-inline").nth(8).click(); page.wait_for_selector("text=Fiche contribuable")
     page.wait_for_timeout(500); page.screenshot(path=str(CAPTURES / "04_fiche.png"), full_page=True)
     ok("fiche : avis et paiements", "Avis" in page.inner_text("main") and "Reste à payer" in page.inner_text("main"))
+    ok("fiche : aucun code émis au départ", "Aucun code d'accès émis" in page.inner_text("main"))
+    page.click("text=Émettre un code d'accès"); page.wait_for_selector(".code-emis")
+    page.screenshot(path=str(CAPTURES / "10_code_contribuable.png"))
+    ok("code affiché une fois, avec identifiant et adresse", page.inner_text(".code-emis") == "483920" and "contribuable.html" in page.inner_text(".dialogue") and "L1-0000" in page.inner_text(".dialogue"))
+    page.click("text=J'ai noté le code"); page.wait_for_selector(".code-emis", state="detached")
 
     page.click("text=Retards"); page.wait_for_selector(".tableau tbody tr")
     page.screenshot(path=str(CAPTURES / "05_retards.png"), full_page=True)

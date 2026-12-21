@@ -139,3 +139,9 @@ export const creerContribuable = async (p: {
 })) as { identifiant: string }[])[0]
 export const modifierTelephone = async (id: string, telephone: string) =>
   verifier(await sb.from('contribuables').update({ telephone: telephone || null }).eq('id', id).select('id'))
+
+// ---------- Espace contribuable ----------
+export interface EtatAcces { emis_le: string; essais_rates: number; bloque: boolean; definitif: boolean; derniere_consultation: string | null }
+export const etatAcces = async (id: string) =>
+  (verifier(await sb.rpc('etat_acces_contribuable', { p_contribuable_id: id })) as EtatAcces[] | null)?.[0] ?? null
+export const emettreCode = async (id: string) => verifier(await sb.rpc('emettre_code_contribuable', { p_contribuable_id: id })) as string

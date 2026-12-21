@@ -10,7 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         collecteur: resolve(import.meta.dirname, 'index.html'),
-        supervision: resolve(import.meta.dirname, 'supervision.html')
+        supervision: resolve(import.meta.dirname, 'supervision.html'),
+        contribuable: resolve(import.meta.dirname, 'contribuable.html')
       }
     }
   },

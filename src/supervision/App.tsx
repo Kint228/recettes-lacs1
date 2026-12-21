@@ -397,6 +397,9 @@ function Fiche({ id, profil, onRetour }: { id: string; profil: Profil; onRetour:
   const { donnees: avis } = useDonnees(() => api.situation({ contribuable: id }), [id])
   const { donnees: pay } = useDonnees(() => api.paiements({ contribuable: id }), [id])
   const [tel, setTel] = useState(false)
+  const { donnees: acces, recharger: rechargerAcces } = useDonnees(() => api.etatAcces(id), [id])
+  const [codeEmis, setCodeEmis] = useState<string | null>(null)
+  const [erreurCode, setErreurCode] = useState('')
   if (!c) return <p className="discret">Chargement…</p>
   const reste = (avis ?? []).filter((a) => a.statut !== 'annule').reduce((s, a) => s + Math.max(a.reste, 0), 0)
   return (
@@ -408,6 +411,33 @@ function Fiche({ id, profil, onRetour }: { id: string; profil: Profil; onRetour:
           {api.peut.creerContribuable(profil.role) && <button className="lien-inline" onClick={() => setTel(true)}>Modifier</button>}</p>
           <p>Reste à payer : <strong>{montant(reste)}</strong></p></div>
       </section>
+      <section className="panneau">
+        <h2>Espace contribuable</h2>
+        <p>{acces === undefined ? 'Chargement…' : acces === null ? "Aucun code d'accès émis : ce contribuable ne peut pas encore consulter sa situation en ligne."
+          : <>Code émis le {dateHeure(acces.emis_le)}. {acces.derniere_consultation ? `Dernière consultation le ${dateHeure(acces.derniere_consultation)}.` : 'Jamais utilisé.'}
+            {acces.definitif ? <span className="etiquette rouge"> Bloqué après 20 essais ratés : émettre un nouveau code</span>
+              : acces.bloque ? <span className="etiquette rouge"> Bloqué une heure ({acces.essais_rates} essais ratés)</span>
+              : acces.essais_rates > 0 ? <span className="discret"> {acces.essais_rates} essai(s) raté(s).</span> : null}</>}</p>
+        {api.peut.creerContribuable(profil.role) && (
+          <button className="bouton-secondaire" onClick={async () => {
+            if (acces && !confirm("Un nouveau code remplace l'ancien, qui ne fonctionnera plus. Continuer ?")) return
+            setErreurCode('')
+            try { setCodeEmis(await api.emettreCode(c.id)); rechargerAcces() } catch (e) { setErreurCode((e as Error).message) }
+          }}>{acces ? 'Émettre un nouveau code' : "Émettre un code d'accès"}</button>
+        )}
+        {erreurCode && <p className="erreur">{erreurCode}</p>}
+      </section>
+      {codeEmis && (
+        <div className="voile">
+          <div className="dialogue">
+            <h3>Code d'accès de {c.nom}</h3>
+            <p>À remettre au contribuable en main propre. Ce code ne sera plus jamais affiché.</p>
+            <p className="code-emis">{codeEmis}</p>
+            <p className="discret">Identifiant : <strong className="mono">{c.identifiant}</strong><br />Adresse : <span className="mono">{new URL('contribuable.html', window.location.href).href}</span></p>
+            <div className="dialogue-boutons"><button className="bouton-principal" onClick={() => setCodeEmis(null)}>J'ai noté le code</button></div>
+          </div>
+        </div>
+      )}
       <section className="panneau">
         <h2>Avis</h2>
         <table className="tableau">
@@ -509,7 +539,7 @@ function AvisPenalites({ profil }: { profil: Profil }) {
 /* ---------------- Journal ---------------- */
 const libelleAction: Record<string, string> = {
   paiement: 'Paiement', annulation_paiement: 'Annulation de paiement', annulation_avis: "Annulation d'avis", generer_avis: 'Émission des avis',
-  penalites: 'Pénalités', versement: 'Versement de caisse', anomalie_traitee: 'Anomalie réglée', creation_contribuable: 'Nouveau contribuable'
+  penalites: 'Pénalités', versement: 'Versement de caisse', anomalie_traitee: 'Anomalie réglée', creation_contribuable: 'Nouveau contribuable', code_contribuable: "Code d'accès contribuable émis"
 }
 function Journal() {
   const { donnees, erreur } = useDonnees(() => api.journal(), [])
