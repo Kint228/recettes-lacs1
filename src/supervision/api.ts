@@ -24,6 +24,7 @@ export const peut = {
   enregistrerVersement: (r: Role) => r === 'regie',
   genererAvis: (r: Role) => r === 'regie' || r === 'finance',
   appliquerPenalites: (r: Role) => r === 'finance',
+  gererAgents: (r: Role) => r === 'maire' || r === 'finance',
   voirJournal: (r: Role) => ['maire', 'finance', 'receveur', 'comite'].includes(r)
 }
 
@@ -44,8 +45,12 @@ export async function profil(): Promise<Profil | null> {
   const { data: s } = await sb.auth.getSession()
   if (!s.session) return null
   const d = verifier(await sb.rpc('mon_profil'))
-  return (d as Profil[])[0] ?? null
+  const p = (d as Profil[])[0] ?? null
+  if (!p) return null
+  const { data: aChanger } = await sb.rpc('dois_je_changer_mdp')
+  return { ...p, doit_changer_mdp: aChanger === true }
 }
+export const motDePasseChange = async () => verifier(await sb.rpc('mot_de_passe_change'))
 
 export const deconnexion = () => sb.auth.signOut()
 
@@ -145,3 +150,24 @@ export interface EtatAcces { emis_le: string; essais_rates: number; bloque: bool
 export const etatAcces = async (id: string) =>
   (verifier(await sb.rpc('etat_acces_contribuable', { p_contribuable_id: id })) as EtatAcces[] | null)?.[0] ?? null
 export const emettreCode = async (id: string) => verifier(await sb.rpc('emettre_code_contribuable', { p_contribuable_id: id })) as string
+
+// ---------- Agents ----------
+export interface Agent { id: string; nom: string; email: string | null; telephone: string | null; role: Role; code_agent: string | null; actif: boolean; doit_changer_mdp: boolean }
+export const agents = async () =>
+  verifier(await sb.from('agents').select('id, nom, email, telephone, role, code_agent, actif, doit_changer_mdp').order('actif', { ascending: false }).order('nom')) as Agent[]
+export const modifierAgent = async (a: { id: string; nom: string; telephone: string; role: Role; code_agent: string; actif: boolean }) =>
+  verifier(await sb.rpc('modifier_agent', { p_agent_id: a.id, p_nom: a.nom, p_telephone: a.telephone, p_role: a.role, p_code_agent: a.code_agent, p_actif: a.actif }))
+
+// Création et réinitialisation passent par la fonction serveur, seule à détenir la clé d'administration
+async function gererAgents(corps: Record<string, unknown>): Promise<string> {
+  const { data, error } = await sb.functions.invoke('gerer-agents', { body: corps })
+  if (error) {
+    let message = 'Service indisponible. Réessayez.'
+    try { const d = await (error as { context?: Response }).context?.json(); if (d?.erreur) message = d.erreur } catch { /* réponse illisible */ }
+    throw new Error(message)
+  }
+  if (!data?.ok) throw new Error(data?.erreur ?? 'Opération refusée')
+  return data.mot_de_passe_provisoire as string
+}
+export const creerAgent = (a: { email: string; nom: string; telephone: string; role: Role; code_agent: string }) => gererAgents({ action: 'creer', ...a })
+export const reinitialiserMotDePasse = (agentId: string) => gererAgents({ action: 'reinitialiser', agent_id: agentId })

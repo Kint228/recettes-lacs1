@@ -10,7 +10,7 @@ CAPTURES = ICI / "captures_supervision"; CAPTURES.mkdir(exist_ok=True)
 D = json.loads((ICI / "donnees_supervision.json").read_text())
 URL = "http://localhost:4173/supervision.html"
 ROLES = {"maire@t": ("maire", "Me Alexis Test"), "finance@t": ("finance", "Chef finance Test"), "regie@t": ("regie", "Régisseur Test"),
-         "comite@t": ("comite", "Membre comité Test"), "collecteur@t": ("collecteur", "Collecteur Test")}
+         "comite@t": ("comite", "Membre comité Test"), "collecteur@t": ("collecteur", "Collecteur Test"), "receveur@t": ("receveur", "Receveur Nouveau")}
 etat = {"role": None, "appels": []}
 
 def jwt():
@@ -39,7 +39,9 @@ def serveur(route: Route):
         reponses = {"statistiques": D["stats"], "annuler_paiement": None, "traiter_anomalie": None, "generer_avis": 10, "appliquer_penalites": 7,
                     "enregistrer_versement": [{"versement_id": "v", "montant_attendu": 5000, "ecart": -500}],
                     "creer_contribuable": [{"contribuable_id": "n", "identifiant": "L1-000011"}],
-                    "etat_acces_contribuable": [], "emettre_code_contribuable": "483920"}
+                    "etat_acces_contribuable": [], "emettre_code_contribuable": "483920",
+                    "dois_je_changer_mdp": etat["role"][0] == "receveur" and not etat.get("mdp_change"), "modifier_agent": None}
+        if nom == "mot_de_passe_change": etat["mdp_change"] = True
         return rep(route, reponses.get(nom))
     for vue, cle in [("v_paiements_detail", "paiements"), ("v_situation_avis", "situation"), ("contribuables", "contribuables"),
                      ("cantons", "cantons"), ("types_recette", "recettes"), ("v_caisses", "caisses")]:
@@ -57,6 +59,17 @@ def serveur(route: Route):
                 m = re.search(r"jour=gte\.([\d-]+)", u); lignes = [l for l in lignes if not m or l["jour"] >= m.group(1)]
             if r.method == "PATCH": lignes = [{"id": "x"}]
             return rep(route, lignes)
+    if "/auth/v1/user" in u:
+        if r.method == "PUT": etat["nouveau_mdp"] = json.loads(r.post_data).get("password")
+        return rep(route, {"id": "u", "aud": "authenticated", "role": "authenticated", "email": "x@t"})
+    if "/functions/v1/gerer-agents" in u:
+        c = json.loads(r.post_data); etat["appels"].append(("gerer-agents", c))
+        if c.get("email") == "pris@t.tg": return rep(route, {"ok": False, "erreur": "Un compte existe déjà avec cette adresse"})
+        return rep(route, {"ok": True, "agent_id": "n", "mot_de_passe_provisoire": "Hk7pWz3Qen"})
+    if "/rest/v1/agents?" in u:
+        return rep(route, [{"id": "moi", "nom": "Chef finance Test", "email": "finance@t", "telephone": None, "role": "finance", "code_agent": None, "actif": True, "doit_changer_mdp": False},
+                           {"id": "a-c01", "nom": "DÉMO Kodjo Collecteur", "email": "kodjo@t.tg", "telephone": "+228 00 00 00 21", "role": "collecteur", "code_agent": "C01", "actif": True, "doit_changer_mdp": True},
+                           {"id": "a-c02", "nom": "DÉMO Ancien Collecteur", "email": "ancien@t.tg", "telephone": None, "role": "collecteur", "code_agent": "C07", "actif": False, "doit_changer_mdp": False}])
     if "/rest/v1/journal" in u:
         return rep(route, [{"id": 1, "action": "versement", "objet": "versements", "details": {"jour": "2026-11-03", "attendu": 20000, "verse": 19000}, "cree_le": "2026-11-03T18:00:00Z", "agents": {"nom": "Régisseur Test"}},
                            {"id": 2, "action": "paiement", "objet": "paiements", "details": {"recu": "L1-2026-000011", "montant": 7500, "canal": "mobile_money"}, "cree_le": "2026-12-02T14:00:00Z", "agents": None}])
@@ -130,6 +143,27 @@ with sync_playwright() as p:
     ok("émission des avis", "10 avis émis" in page.inner_text(".succes"))
     page.once("dialog", lambda d: d.accept()); page.click("button.bouton-danger:has-text('Appliquer les pénalités')"); page.wait_for_selector("text=Pénalité appliquée")
     ok("pénalités (finance)", True)
+    # Agents
+    page.click(".sup-nav button:text-is('Agents')"); page.wait_for_selector(".tableau tbody tr")
+    page.screenshot(path=str(CAPTURES / "11_agents.png"), full_page=True)
+    ligne_moi = page.locator(".tableau tbody tr").nth(0).inner_text()
+    ok("agents : pas de réinitialisation sur son propre compte", "(vous)" in ligne_moi and "Nouveau mot de passe" not in ligne_moi)
+    page.click("text=Nouvel agent"); page.wait_for_selector(".dialogue.large")
+    page.fill(".dialogue input >> nth=0", "Afi Collectrice"); page.fill(".dialogue input[type=email]", "pris@t.tg"); page.fill("input[placeholder='C01']", "c02")
+    page.screenshot(path=str(CAPTURES / "12_nouvel_agent.png"))
+    page.click(".dialogue .bouton-principal"); page.wait_for_selector(".dialogue .erreur")
+    ok("agents : adresse déjà prise, message clair", "existe déjà" in page.inner_text(".dialogue .erreur"))
+    page.fill(".dialogue input[type=email]", "afi@t.tg"); page.click(".dialogue .bouton-principal"); page.wait_for_selector(".code-emis")
+    a = etat["appels"][-1]
+    ok("agents : création envoyée au serveur", a[0] == "gerer-agents" and a[1] == {"action": "creer", "nom": "Afi Collectrice", "email": "afi@t.tg", "telephone": "", "role": "collecteur", "code_agent": "C02", "actif": True}, json.dumps(a[1], ensure_ascii=False))
+    ok("agents : mot de passe provisoire affiché", page.inner_text(".code-emis") == "Hk7pWz3Qen" and "afi@t.tg" in page.inner_text(".dialogue"))
+    page.screenshot(path=str(CAPTURES / "13_mot_de_passe_provisoire.png"))
+    page.click("text=J'ai noté le mot de passe")
+    page.locator(".tableau tbody tr").nth(1).locator("text=Modifier").click(); page.wait_for_selector(".dialogue.large")
+    ok("agents : l'adresse ne se modifie pas", page.is_disabled(".dialogue input[type=email]"))
+    page.uncheck(".dialogue input[type=checkbox]"); page.click(".dialogue .bouton-principal"); page.wait_for_selector(".dialogue", state="detached")
+    a = etat["appels"][-1]
+    ok("agents : désactivation envoyée", a[0] == "modifier_agent" and a[1]["p_actif"] is False and a[1]["p_agent_id"] == "a-c01")
     page.click("text=Journal"); page.wait_for_selector(".tableau tbody tr")
     page.screenshot(path=str(CAPTURES / "07_journal.png"), full_page=True)
     ctx.close()
@@ -137,7 +171,7 @@ with sync_playwright() as p:
     # ---- Régie : versements de caisse ----
     ctx = contexte(); page = ctx.new_page(); page.on("pageerror", lambda e: erreurs.append(str(e)))
     connecter(page, "regie@t"); page.wait_for_selector(".indicateur")
-    ok("régie ne voit pas le journal", "Journal" not in page.inner_text(".sup-nav"))
+    ok("régie ne voit ni le journal ni les agents", "Journal" not in page.inner_text(".sup-nav") and "Agents" not in page.inner_text(".sup-nav"))
     page.click("text=Caisses des agents"); page.fill(".sup-periode input", "2026-11"); page.wait_for_selector(".tableau tbody tr")
     page.screenshot(path=str(CAPTURES / "08_caisses.png"), full_page=True)
     ok("caisses : écart affiché", "-1 000 F" in page.inner_text("main"))
@@ -159,6 +193,15 @@ with sync_playwright() as p:
     ok("maire : pas de création", page.locator("text=Nouveau contribuable").count() == 0)
     page.click("text=Caisses des agents"); page.fill(".sup-periode input", "2026-11"); page.wait_for_selector(".tableau tbody tr")
     ok("maire : pas de saisie de versement", page.locator("text=Enregistrer le versement").count() == 0)
+    ctx.close()
+
+    # ---- Première connexion avec un mot de passe provisoire ----
+    ctx = contexte(); page = ctx.new_page(); page.on("pageerror", lambda e: erreurs.append(str(e)))
+    connecter(page, "receveur@t"); page.wait_for_selector("text=Bienvenue")
+    ok("mot de passe provisoire : changement obligatoire avant tout", page.locator(".sup-nav").count() == 0)
+    page.fill("input[autocomplete=new-password] >> nth=0", "MonNouveauMdp2027"); page.fill("input[autocomplete=new-password] >> nth=1", "MonNouveauMdp2027")
+    page.click("button:has-text('Enregistrer mon mot de passe')"); page.wait_for_selector(".indicateur")
+    ok("après le changement : accès à la supervision", etat.get("nouveau_mdp") == "MonNouveauMdp2027" and etat.get("mdp_change"))
     ctx.close()
 
     # ---- Collecteur : refusé ----

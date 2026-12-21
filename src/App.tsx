@@ -77,6 +77,15 @@ export default function App() {
       onConnecte={async (p) => { setProfil(p); setChoixMdp(null); await lancerSynchro() }} />
   }
 
+  if (profil.doit_changer_mdp) {
+    return (
+      <div className="connexion">
+        <ChoisirMotDePasse client={serveur.supabase} invitation classeBouton="principal"
+          onFait={async () => setProfil(await serveur.confirmerChangementMotDePasse(profil))} />
+      </div>
+    )
+  }
+
   const retour = () => setEcran({ nom: 'accueil' })
 
   return (

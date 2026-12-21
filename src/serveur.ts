@@ -56,7 +56,18 @@ export async function seConnecter(email: string, motDePasse: string): Promise<Pr
 async function chargerProfil(): Promise<Profil | null> {
   const { data, error } = await supabase.rpc('mon_profil').abortSignal(delai())
   if (error) throw new Error(error.message)
-  return (data as Profil[])?.[0] ?? null
+  const p = (data as Profil[])?.[0] ?? null
+  if (!p) return null
+  const { data: aChanger } = await supabase.rpc('dois_je_changer_mdp').abortSignal(delai())
+  return { ...p, doit_changer_mdp: aChanger === true }
+}
+
+export async function confirmerChangementMotDePasse(profil: Profil): Promise<Profil> {
+  const { error } = await supabase.rpc('mot_de_passe_change').abortSignal(delai())
+  if (error) throw new Error(error.message)
+  const p = { ...profil, doit_changer_mdp: false }
+  await local.ecrireMeta('profil', p)
+  return p
 }
 
 export async function seDeconnecter() {

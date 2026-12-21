@@ -19,6 +19,7 @@ Logiciel de collecte des taxes non fiscales de la commune des Lacs 1 (Aného). U
 | Contribuables | Liste, fiche (avis et paiements) | création, téléphone : régie, finance |
 | Anomalies | Trop perçus et autres cas à régler | règlement motivé : régie, finance |
 | Avis et pénalités | Émission des avis du mois, pénalités de retard | avis : régie, finance ; pénalités : finance |
+| Agents | Comptes du personnel : création, rôle, désactivation, mot de passe provisoire | maire, finance |
 | Journal | 300 dernières opérations sensibles | lecture : maire, finance, receveur, comité |
 
 Les droits sont appliqués par la base de données elle même ; l'interface ne fait que masquer les boutons inutiles.
@@ -63,19 +64,15 @@ La base de données est le projet Supabase `aneho-taxes-demo`.
 5. Si l'avis a été payé ailleurs entre temps, l'argent reçu est quand même enregistré, avec une anomalie à régulariser par la régie.
 6. La déconnexion est bloquée tant que des encaissements attendent. Un autre agent ne peut pas se connecter sur le téléphone tant que ceux du précédent ne sont pas envoyés.
 
-## Créer un compte (collecteur ou supervision)
+## Créer un compte agent
 
-1. Supabase, projet `aneho-taxes-demo` : Authentication > Users > Add user > Create new user. Saisir l'adresse et le mot de passe, cocher « Auto Confirm User ».
-2. SQL Editor : rattacher ce compte à la commune, avec un code agent unique (2 à 6 lettres ou chiffres).
+Depuis la supervision, onglet « Agents » (maire ou service finance) : « Nouvel agent », puis nom, adresse e‑mail, rôle et code agent. Un mot de passe provisoire s'affiche une seule fois ; l'agent doit le remplacer à sa première connexion. « Nouveau mot de passe » sert en cas d'oubli. Décocher « Compte actif » retire tout accès sans effacer l'historique.
 
-```sql
-insert into public.agents (id, commune_id, nom, telephone, role, code_agent)
-select u.id, c.id, 'Prénom Nom', '+228 90 00 00 00', 'collecteur', 'C01'
-from auth.users u, public.communes c
-where u.email = 'adresse@du.collecteur' and c.code = 'L1';
-```
+La création passe par la fonction serveur `supabase/functions/gerer-agents`, seule à utiliser la clé d'administration. Elle vérifie la session et le rôle de celui qui demande.
 
-Rôles possibles : `collecteur`, `regie`, `finance`, `receveur`, `maire`, `comite`. L'application collecteur accepte `collecteur` et `regie` ; la supervision accepte tous les rôles sauf `collecteur`. Le code agent n'est obligatoire que pour encaisser.
+Le tout premier compte d'une commune se crée encore à la main : Supabase > Authentication > Users > « Create new user », puis une ligne dans `public.agents` avec le rôle `finance`.
+
+Rôles : `collecteur`, `regie`, `finance`, `receveur`, `maire`, `comite`. L'application collecteur accepte `collecteur` et `regie` ; la supervision accepte tous les rôles sauf `collecteur`.
 
 ## Développement
 

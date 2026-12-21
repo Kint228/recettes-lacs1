@@ -8,6 +8,7 @@ export interface Profil {
   commune_id: string
   commune: string
   code_commune: string
+  doit_changer_mdp?: boolean
 }
 
 export interface Contribuable {

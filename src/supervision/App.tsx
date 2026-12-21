@@ -6,7 +6,7 @@ import type { Profil, Role } from '../types'
 import ChoisirMotDePasse from '../ChoisirMotDePasse'
 import { erreurLien, typeLien } from '../lienAuth'
 
-type Page = 'tableau' | 'encaissements' | 'retards' | 'contribuables' | 'caisses' | 'anomalies' | 'avis' | 'journal'
+type Page = 'tableau' | 'encaissements' | 'retards' | 'contribuables' | 'caisses' | 'anomalies' | 'avis' | 'agents' | 'journal'
 const PAGES: { id: Page; titre: string; visible: (r: Role) => boolean }[] = [
   { id: 'tableau', titre: 'Tableau de bord', visible: () => true },
   { id: 'encaissements', titre: 'Encaissements', visible: () => true },
@@ -15,6 +15,7 @@ const PAGES: { id: Page; titre: string; visible: (r: Role) => boolean }[] = [
   { id: 'contribuables', titre: 'Contribuables', visible: () => true },
   { id: 'anomalies', titre: 'Anomalies', visible: () => true },
   { id: 'avis', titre: 'Avis et pénalités', visible: api.peut.genererAvis },
+  { id: 'agents', titre: 'Agents', visible: api.peut.gererAgents },
   { id: 'journal', titre: 'Journal', visible: api.peut.voirJournal }
 ]
 
@@ -45,6 +46,14 @@ export default function Supervision() {
     )
   }
   if (profil === null) return <Connexion onConnecte={setProfil} />
+  if (profil.doit_changer_mdp) {
+    return (
+      <div className="sup-connexion">
+        <ChoisirMotDePasse client={api.sb} invitation classeBouton="bouton-principal large"
+          onFait={async () => { await api.motDePasseChange(); setProfil({ ...profil, doit_changer_mdp: false }) }} />
+      </div>
+    )
+  }
   if (!api.ROLES_SUPERVISION.includes(profil.role)) {
     return (
       <div className="sup-connexion">
@@ -87,6 +96,7 @@ export default function Supervision() {
             {page === 'contribuables' && <Contribuables profil={profil} onFiche={setFicheId} />}
             {page === 'anomalies' && <Anomalies profil={profil} onFiche={setFicheId} />}
             {page === 'avis' && <AvisPenalites profil={profil} />}
+            {page === 'agents' && <Agents profil={profil} />}
             {page === 'journal' && <Journal />}
           </>
         )}
@@ -536,10 +546,109 @@ function AvisPenalites({ profil }: { profil: Profil }) {
   )
 }
 
+/* ---------------- Agents ---------------- */
+const ROLES_CHOIX: Role[] = ['collecteur', 'regie', 'finance', 'receveur', 'maire', 'comite']
+const explicationRole: Record<Role, string> = {
+  collecteur: 'Encaisse sur le terrain avec le téléphone. Pas d\'accès à la supervision.',
+  regie: 'Tient le fichier, émet les avis, reçoit les versements des collecteurs, encaisse au guichet.',
+  finance: 'Comme la régie sans les versements ; applique les pénalités ; gère les agents.',
+  receveur: 'Voit tout, ne modifie rien.',
+  maire: 'Voit tout ; gère les agents.',
+  comite: 'Voit tout, ne modifie rien.'
+}
+
+function Agents({ profil }: { profil: Profil }) {
+  const { donnees, erreur, recharger } = useDonnees(() => api.agents(), [])
+  const [edition, setEdition] = useState<api.Agent | 'nouveau' | null>(null)
+  const [provisoire, setProvisoire] = useState<{ nom: string; email: string | null; mdp: string } | null>(null)
+  const [message, setMessage] = useState('')
+  return (
+    <div className="pile">
+      <div className="filtres">
+        <button className="bouton-principal" onClick={() => setEdition('nouveau')}>Nouvel agent</button>
+        {message && <span className="erreur">{message}</span>}
+      </div>
+      <Etat erreur={erreur} charge={!!donnees} />
+      {donnees && (
+        <table className="tableau">
+          <thead><tr><th>Nom</th><th>Rôle</th><th>Code</th><th>Adresse de connexion</th><th>Téléphone</th><th>État</th><th></th></tr></thead>
+          <tbody>{donnees.map((a) => (
+            <tr key={a.id} className={a.actif ? '' : 'annule'}>
+              <td>{a.nom}{a.id === profil.agent_id && <span className="discret"> (vous)</span>}</td>
+              <td>{api.libelleRole[a.role]}</td><td className="mono">{a.code_agent ?? ''}</td><td>{a.email ?? ''}</td><td>{a.telephone ?? ''}</td>
+              <td>{!a.actif ? <span className="etiquette gris">Désactivé</span> : a.doit_changer_mdp ? <span className="etiquette gris">Mot de passe provisoire</span> : <span className="etiquette vert">Actif</span>}</td>
+              <td>
+                <button className="lien-inline" onClick={() => setEdition(a)}>Modifier</button>
+                {a.actif && a.id !== profil.agent_id && <button className="lien-inline" onClick={async () => {
+                  if (!confirm(`Donner un nouveau mot de passe provisoire à ${a.nom} ? L'ancien ne fonctionnera plus.`)) return
+                  setMessage('')
+                  try { setProvisoire({ nom: a.nom, email: a.email, mdp: await api.reinitialiserMotDePasse(a.id) }); recharger() } catch (e) { setMessage((e as Error).message) }
+                }}>Nouveau mot de passe</button>}
+              </td>
+            </tr>
+          ))}</tbody>
+        </table>
+      )}
+      {edition && <FicheAgent agent={edition === 'nouveau' ? null : edition} moi={profil.agent_id} onFermer={() => setEdition(null)}
+        onFait={(p) => { setEdition(null); recharger(); if (p) setProvisoire(p) }} />}
+      {provisoire && (
+        <div className="voile">
+          <div className="dialogue">
+            <h3>Mot de passe provisoire de {provisoire.nom}</h3>
+            <p>À remettre à l'agent en main propre. Il ne sera plus jamais affiché. L'agent devra le remplacer par le sien à sa première connexion.</p>
+            <p className="code-emis mdp">{provisoire.mdp}</p>
+            <p className="discret">Adresse de connexion : <strong>{provisoire.email}</strong></p>
+            <div className="dialogue-boutons"><button className="bouton-principal" onClick={() => setProvisoire(null)}>J'ai noté le mot de passe</button></div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function FicheAgent({ agent, moi, onFermer, onFait }: {
+  agent: api.Agent | null; moi: string; onFermer: () => void; onFait: (provisoire?: { nom: string; email: string | null; mdp: string }) => void
+}) {
+  const [f, setF] = useState({ nom: agent?.nom ?? '', email: agent?.email ?? '', telephone: agent?.telephone ?? '', role: (agent?.role ?? 'collecteur') as Role, code_agent: agent?.code_agent ?? '', actif: agent?.actif ?? true })
+  const [erreur, setErreur] = useState(''); const [enCours, setEnCours] = useState(false)
+  const codeRequis = f.role === 'collecteur' || f.role === 'regie'
+  const soi = agent?.id === moi
+  return (
+    <div className="voile" onClick={onFermer}>
+      <form className="dialogue large" onClick={(e) => e.stopPropagation()} onSubmit={async (e) => {
+        e.preventDefault(); setEnCours(true); setErreur('')
+        try {
+          if (agent) { await api.modifierAgent({ id: agent.id, ...f }); onFait() }
+          else { const mdp = await api.creerAgent(f); onFait({ nom: f.nom, email: f.email, mdp }) }
+        } catch (err) { setErreur((err as Error).message) } finally { setEnCours(false) }
+      }}>
+        <h3>{agent ? `Modifier ${agent.nom}` : 'Nouvel agent'}</h3>
+        <div className="grille-form">
+          <label>Nom complet<input value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} required minLength={3} /></label>
+          <label>Adresse de connexion (e‑mail)<input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} required disabled={!!agent} /></label>
+          <label>Téléphone<input value={f.telephone} onChange={(e) => setF({ ...f, telephone: e.target.value })} placeholder="+228 90 00 00 00" /></label>
+          <label>Code agent{codeRequis ? '' : ' (facultatif)'}<input value={f.code_agent} onChange={(e) => setF({ ...f, code_agent: e.target.value.toUpperCase() })} placeholder="C01" maxLength={6} required={codeRequis} pattern="[A-Za-z0-9]{2,6}" /></label>
+          <label className="pleine">Rôle<select value={f.role} disabled={soi} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>
+            {ROLES_CHOIX.map((r) => <option key={r} value={r}>{api.libelleRole[r]}</option>)}</select>
+            <span className="discret petit">{explicationRole[f.role]}</span></label>
+          {agent && !soi && <label className="pleine case"><input type="checkbox" checked={f.actif} onChange={(e) => setF({ ...f, actif: e.target.checked })} />
+            Compte actif <span className="discret petit">Décocher retire immédiatement tout accès. L'historique de l'agent est conservé.</span></label>}
+        </div>
+        {!agent && <p className="discret petit">Le code agent figure sur les reçus (ex. C01). Un mot de passe provisoire s'affichera après la création.</p>}
+        {erreur && <p className="erreur">{erreur}</p>}
+        <div className="dialogue-boutons">
+          <button type="button" className="bouton-secondaire" onClick={onFermer}>Annuler</button>
+          <button className="bouton-principal" disabled={enCours}>{enCours ? '…' : agent ? 'Enregistrer' : "Créer l'agent"}</button>
+        </div>
+      </form>
+    </div>
+  )
+}
+
 /* ---------------- Journal ---------------- */
 const libelleAction: Record<string, string> = {
   paiement: 'Paiement', annulation_paiement: 'Annulation de paiement', annulation_avis: "Annulation d'avis", generer_avis: 'Émission des avis',
-  penalites: 'Pénalités', versement: 'Versement de caisse', anomalie_traitee: 'Anomalie réglée', creation_contribuable: 'Nouveau contribuable', code_contribuable: "Code d'accès contribuable émis"
+  penalites: 'Pénalités', versement: 'Versement de caisse', anomalie_traitee: 'Anomalie réglée', creation_contribuable: 'Nouveau contribuable', creation_agent: 'Nouvel agent', modification_agent: 'Agent modifié', reinitialisation_mdp: 'Mot de passe réinitialisé', code_contribuable: "Code d'accès contribuable émis"
 }
 function Journal() {
   const { donnees, erreur } = useDonnees(() => api.journal(), [])
