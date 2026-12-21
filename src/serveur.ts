@@ -35,7 +35,7 @@ export async function seConnecter(email: string, motDePasse: string): Promise<Pr
   }
   if (profil.role !== 'collecteur' && profil.role !== 'regie') {
     await supabase.auth.signOut()
-    throw new Error('Cette application est réservée aux collecteurs et à la régie')
+    throw new Error('Cette application est réservée aux collecteurs et à la régie. Votre compte s\'utilise dans la supervision (supervision.html).')
   }
   if (!profil.code_agent) {
     await supabase.auth.signOut()

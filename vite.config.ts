@@ -1,10 +1,19 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { resolve } from 'node:path'
 
 // base './' : fonctionne à la fois sur GitHub Pages (sous-dossier) et dans l'APK Android
 export default defineConfig({
   base: './',
+  build: {
+    rollupOptions: {
+      input: {
+        collecteur: resolve(import.meta.dirname, 'index.html'),
+        supervision: resolve(import.meta.dirname, 'supervision.html')
+      }
+    }
+  },
   plugins: [
     react(),
     VitePWA({

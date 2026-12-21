@@ -1,0 +1,1141 @@
+{
+ "stats": {
+  "retards": {
+   "montant": 117500,
+   "contribuables": 7
+  },
+  "encaisse": {
+   "total": 17500,
+   "autres": 0,
+   "nombre": 4,
+   "especes": 0,
+   "hors_ligne": 0,
+   "mobile_money": 17500
+  },
+  "par_jour": [
+   {
+    "jour": "2026-12-02",
+    "total": 17500
+   }
+  ],
+  "par_agent": [
+   {
+    "agent": "DÉMO Régie",
+    "code": "R01",
+    "nombre": 4,
+    "total": 17500
+   }
+  ],
+  "par_canton": [
+   {
+    "du": 60000,
+    "paye": 0,
+    "canton": "Lolan"
+   },
+   {
+    "du": 30000,
+    "paye": 17500,
+    "canton": "Glidji"
+   }
+  ],
+  "par_recette": [
+   {
+    "du": 90000,
+    "paye": 17500,
+    "recette": "Location de boutiques et salles communales"
+   }
+  ],
+  "recouvrement": {
+   "du": 90000,
+   "paye": 17500,
+   "nb_avis": 10,
+   "nb_soldes": 3
+  },
+  "anomalies_ouvertes": 1,
+  "contribuables_actifs": 10,
+  "versements_manquants": 0
+ },
+ "paiements": [
+  {
+   "id": "64881f5f-b185-46b6-b532-23dca3ba17f1",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000011",
+   "numero_provisoire": null,
+   "paye_le": "2026-12-02T14:00:00+00:00",
+   "jour": "2026-12-02",
+   "montant": 2500,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-12-4",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": "Trop perçu de 2 500 FCFA",
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "167d79bd-d59f-4edb-b71e-f8f8d8efbc6f",
+   "identifiant": "L1-000004",
+   "contribuable": "DÉMO Yao Dossou",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K04 — 12/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "77c4a319-2c31-4371-b7e9-99549be288b7",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000010",
+   "numero_provisoire": null,
+   "paye_le": "2026-12-02T13:00:00+00:00",
+   "jour": "2026-12-02",
+   "montant": 5000,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-12-3",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "b53f2b74-dd60-4a42-a165-ab0263409cd1",
+   "identifiant": "L1-000003",
+   "contribuable": "DÉMO Ama Lawson",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K03 — 12/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "8bd0212a-ba1c-46b3-bbf9-a6732068f01d",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000009",
+   "numero_provisoire": null,
+   "paye_le": "2026-12-02T12:00:00+00:00",
+   "jour": "2026-12-02",
+   "montant": 5000,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-12-2",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "79cf37b7-4022-433c-8f15-2bfe1a497de1",
+   "identifiant": "L1-000002",
+   "contribuable": "DÉMO Kossi Agbeko",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K02 — 12/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "3f3a451c-fe3f-4d4f-a478-3469c9043046",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000008",
+   "numero_provisoire": null,
+   "paye_le": "2026-12-02T11:00:00+00:00",
+   "jour": "2026-12-02",
+   "montant": 5000,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-12-1",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "92b38662-313d-400a-893e-144512d35952",
+   "identifiant": "L1-000001",
+   "contribuable": "DÉMO Afi Mensah",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K01 — 12/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "ac5dce0b-9f86-40d7-8545-e7631e7d7e0f",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000007",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T16:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 15000,
+   "canal": "especes",
+   "reference_externe": null,
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "ca905220-8d06-49af-868e-8f06fcb97385",
+   "identifiant": "L1-000007",
+   "contribuable": "DÉMO Abla Gbedevi",
+   "canton": "Lolan",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B01 — 11/2026",
+   "agent_id": "a-c02",
+   "agent": "DÉMO Ayélé Collectrice",
+   "code_agent": "C02"
+  },
+  {
+   "id": "d3d1169e-761e-4ad0-96bb-e75253dce2c6",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000006",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T15:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 5000,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-11-6",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "c147962f-2a2b-40ea-b8fb-0c47f24ccc8f",
+   "identifiant": "L1-000006",
+   "contribuable": "DÉMO Komla Ahadji",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K06 — 11/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "fc130e1c-cece-4d36-a47a-7632415effc1",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000005",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T14:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 5000,
+   "canal": "especes",
+   "reference_externe": null,
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "6856f8a9-7dbb-4f3a-abca-b1ba7cd547f8",
+   "identifiant": "L1-000005",
+   "contribuable": "DÉMO Akossiwa Ayivi",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K05 — 11/2026",
+   "agent_id": "a-c01",
+   "agent": "DÉMO Kodjo Collecteur",
+   "code_agent": "C01"
+  },
+  {
+   "id": "0044d80e-24d4-4752-a966-9dfaeccbee81",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000004",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T13:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 5000,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-11-4",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "167d79bd-d59f-4edb-b71e-f8f8d8efbc6f",
+   "identifiant": "L1-000004",
+   "contribuable": "DÉMO Yao Dossou",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K04 — 11/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "b351f5fb-146c-4814-88ca-7e79480f8a60",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000003",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T12:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 5000,
+   "canal": "especes",
+   "reference_externe": null,
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "b53f2b74-dd60-4a42-a165-ab0263409cd1",
+   "identifiant": "L1-000003",
+   "contribuable": "DÉMO Ama Lawson",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K03 — 11/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "adcaedad-de0d-476d-9d5d-e63ba6ed76d6",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000002",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T11:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 5000,
+   "canal": "mobile_money",
+   "reference_externe": "DEMO-MM-11-2",
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "79cf37b7-4022-433c-8f15-2bfe1a497de1",
+   "identifiant": "L1-000002",
+   "contribuable": "DÉMO Kossi Agbeko",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K02 — 11/2026",
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01"
+  },
+  {
+   "id": "7f56f0b5-e760-40a0-92f4-bed6238d895b",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "numero_recu": "L1-2026-000001",
+   "numero_provisoire": null,
+   "paye_le": "2026-11-03T10:00:00+00:00",
+   "jour": "2026-11-03",
+   "montant": 5000,
+   "canal": "especes",
+   "reference_externe": null,
+   "hors_ligne": false,
+   "synchronise_le": null,
+   "annule": false,
+   "motif_annulation": null,
+   "annule_le": null,
+   "anomalie": null,
+   "anomalie_traitee_le": null,
+   "anomalie_note": null,
+   "contribuable_id": "92b38662-313d-400a-893e-144512d35952",
+   "identifiant": "L1-000001",
+   "contribuable": "DÉMO Afi Mensah",
+   "canton": "Glidji",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "avis": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K01 — 11/2026",
+   "agent_id": "a-c02",
+   "agent": "DÉMO Ayélé Collectrice",
+   "code_agent": "C02"
+  }
+ ],
+ "situation": [
+  {
+   "avis_id": "564b5eca-524f-479c-8aa7-71fee4b84db7",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "92b38662-313d-400a-893e-144512d35952",
+   "identifiant": "L1-000001",
+   "nom": "DÉMO Afi Mensah",
+   "telephone": "+228 00 00 00 01",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K01 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "04a3d080-d587-4824-bd57-326bc4952d32",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "79cf37b7-4022-433c-8f15-2bfe1a497de1",
+   "identifiant": "L1-000002",
+   "nom": "DÉMO Kossi Agbeko",
+   "telephone": "+228 00 00 00 02",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K02 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "275cdc40-3848-480d-9ac8-1b2d8a3e0115",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "b53f2b74-dd60-4a42-a165-ab0263409cd1",
+   "identifiant": "L1-000003",
+   "nom": "DÉMO Ama Lawson",
+   "telephone": "+228 00 00 00 03",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K03 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "20602719-5775-48db-9022-6f6d9d54c326",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "167d79bd-d59f-4edb-b71e-f8f8d8efbc6f",
+   "identifiant": "L1-000004",
+   "nom": "DÉMO Yao Dossou",
+   "telephone": "+228 00 00 00 04",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K04 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 2500,
+   "reste": 2500,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "6152e8cd-ee97-4f38-9e39-d57881313a74",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "6856f8a9-7dbb-4f3a-abca-b1ba7cd547f8",
+   "identifiant": "L1-000005",
+   "nom": "DÉMO Akossiwa Ayivi",
+   "telephone": "+228 00 00 00 05",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K05 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 5000,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "3a59acd1-ff86-4ac2-9754-6e1f46e386ba",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "c147962f-2a2b-40ea-b8fb-0c47f24ccc8f",
+   "identifiant": "L1-000006",
+   "nom": "DÉMO Komla Ahadji",
+   "telephone": "+228 00 00 00 06",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K06 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 5000,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "aee3e8b3-4af3-42a8-b4da-ecf72b60317c",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "ca905220-8d06-49af-868e-8f06fcb97385",
+   "identifiant": "L1-000007",
+   "nom": "DÉMO Abla Gbedevi",
+   "telephone": "+228 00 00 00 07",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B01 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "ad545489-0890-4327-aede-a4e0e887ed1e",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "a0e71648-c2cd-4932-b95d-4e727753230a",
+   "identifiant": "L1-000008",
+   "nom": "DÉMO Edem Kpodar",
+   "telephone": "+228 00 00 00 08",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B02 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "168c9d87-5d6f-4142-a59a-f116520bc53c",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "c649efd3-c145-4512-8b34-2b5927e58ef2",
+   "identifiant": "L1-000009",
+   "nom": "DÉMO Sena Amouzou",
+   "telephone": "+228 00 00 00 09",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B03 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "bc7002ea-7802-4af0-9de5-d649ef5ecab6",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "71c40383-321d-48cf-be1f-7da3f1c35c68",
+   "identifiant": "L1-000010",
+   "nom": "DÉMO Mawuli Adjovi",
+   "telephone": "+228 00 00 00 10",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B04 — 12/2026",
+   "periode_debut": "2026-12-01",
+   "date_echeance": "2026-12-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 16
+  },
+  {
+   "avis_id": "19789f0b-4c26-4a55-85b2-3f9895f4321f",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "a0e71648-c2cd-4932-b95d-4e727753230a",
+   "identifiant": "L1-000008",
+   "nom": "DÉMO Edem Kpodar",
+   "telephone": "+228 00 00 00 08",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B02 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "9a1f73c5-bf92-400b-b74c-e48576fa9234",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "92b38662-313d-400a-893e-144512d35952",
+   "identifiant": "L1-000001",
+   "nom": "DÉMO Afi Mensah",
+   "telephone": "+228 00 00 00 01",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K01 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "d9e2e653-83a9-4ca3-94cc-da254d5acb01",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "c147962f-2a2b-40ea-b8fb-0c47f24ccc8f",
+   "identifiant": "L1-000006",
+   "nom": "DÉMO Komla Ahadji",
+   "telephone": "+228 00 00 00 06",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K06 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "e333aad7-aef6-46b3-88fb-9b8f7a956f6a",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "79cf37b7-4022-433c-8f15-2bfe1a497de1",
+   "identifiant": "L1-000002",
+   "nom": "DÉMO Kossi Agbeko",
+   "telephone": "+228 00 00 00 02",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K02 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "9e27675d-7048-4611-a7ba-1f38886cbb71",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "71c40383-321d-48cf-be1f-7da3f1c35c68",
+   "identifiant": "L1-000010",
+   "nom": "DÉMO Mawuli Adjovi",
+   "telephone": "+228 00 00 00 10",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B04 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "06718aee-b914-4f9e-9d33-d4bf305a55d6",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "b53f2b74-dd60-4a42-a165-ab0263409cd1",
+   "identifiant": "L1-000003",
+   "nom": "DÉMO Ama Lawson",
+   "telephone": "+228 00 00 00 03",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K03 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "5be4f79f-c24c-4c9a-8681-d7d26010cc6a",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "ca905220-8d06-49af-868e-8f06fcb97385",
+   "identifiant": "L1-000007",
+   "nom": "DÉMO Abla Gbedevi",
+   "telephone": "+228 00 00 00 07",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B01 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 15000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "0cb0cd9d-2dd3-4345-8b21-83e663c202d5",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "167d79bd-d59f-4edb-b71e-f8f8d8efbc6f",
+   "identifiant": "L1-000004",
+   "nom": "DÉMO Yao Dossou",
+   "telephone": "+228 00 00 00 04",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K04 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "7e21e3d0-30f3-44a2-ba63-ed30175fbe83",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "c649efd3-c145-4512-8b34-2b5927e58ef2",
+   "identifiant": "L1-000009",
+   "nom": "DÉMO Sena Amouzou",
+   "telephone": "+228 00 00 00 09",
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Gare routière de Sanvee Condji n° B03 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 15000,
+   "penalite": 0,
+   "montant_paye": 0,
+   "reste": 15000,
+   "statut": "en_retard",
+   "jours_retard": 46
+  },
+  {
+   "avis_id": "1fa19b5f-8eed-42b6-9b35-6d94c10dbb01",
+   "commune_id": "8b3da4f1-c79d-44df-aeb9-15be4a70b190",
+   "contribuable_id": "6856f8a9-7dbb-4f3a-abca-b1ba7cd547f8",
+   "identifiant": "L1-000005",
+   "nom": "DÉMO Akossiwa Ayivi",
+   "telephone": "+228 00 00 00 05",
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "code_recette": "LOC",
+   "recette": "Location de boutiques et salles communales",
+   "libelle": "Location de boutiques et salles communales — DÉMO Kiosques de Glidji n° K05 — 11/2026",
+   "periode_debut": "2026-11-01",
+   "date_echeance": "2026-11-05",
+   "montant_du": 5000,
+   "penalite": 0,
+   "montant_paye": 5000,
+   "reste": 0,
+   "statut": "solde",
+   "jours_retard": 46
+  }
+ ],
+ "contribuables": [
+  {
+   "id": "92b38662-313d-400a-893e-144512d35952",
+   "identifiant": "L1-000001",
+   "nom": "DÉMO Afi Mensah",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 01",
+   "actif": true,
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "cantons": {
+    "nom": "Glidji"
+   },
+   "assujettissements": [
+    {
+     "montant": 5000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Kiosques de Glidji",
+      "numero": "K01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "79cf37b7-4022-433c-8f15-2bfe1a497de1",
+   "identifiant": "L1-000002",
+   "nom": "DÉMO Kossi Agbeko",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 02",
+   "actif": true,
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "cantons": {
+    "nom": "Glidji"
+   },
+   "assujettissements": [
+    {
+     "montant": 5000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Kiosques de Glidji",
+      "numero": "K02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b53f2b74-dd60-4a42-a165-ab0263409cd1",
+   "identifiant": "L1-000003",
+   "nom": "DÉMO Ama Lawson",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 03",
+   "actif": true,
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "cantons": {
+    "nom": "Glidji"
+   },
+   "assujettissements": [
+    {
+     "montant": 5000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Kiosques de Glidji",
+      "numero": "K03"
+     }
+    }
+   ]
+  },
+  {
+   "id": "167d79bd-d59f-4edb-b71e-f8f8d8efbc6f",
+   "identifiant": "L1-000004",
+   "nom": "DÉMO Yao Dossou",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 04",
+   "actif": true,
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "cantons": {
+    "nom": "Glidji"
+   },
+   "assujettissements": [
+    {
+     "montant": 5000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Kiosques de Glidji",
+      "numero": "K04"
+     }
+    }
+   ]
+  },
+  {
+   "id": "6856f8a9-7dbb-4f3a-abca-b1ba7cd547f8",
+   "identifiant": "L1-000005",
+   "nom": "DÉMO Akossiwa Ayivi",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 05",
+   "actif": true,
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "cantons": {
+    "nom": "Glidji"
+   },
+   "assujettissements": [
+    {
+     "montant": 5000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Kiosques de Glidji",
+      "numero": "K05"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c147962f-2a2b-40ea-b8fb-0c47f24ccc8f",
+   "identifiant": "L1-000006",
+   "nom": "DÉMO Komla Ahadji",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 06",
+   "actif": true,
+   "canton_id": "6285dae3-0528-493b-8023-928000539d19",
+   "cantons": {
+    "nom": "Glidji"
+   },
+   "assujettissements": [
+    {
+     "montant": 5000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Kiosques de Glidji",
+      "numero": "K06"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ca905220-8d06-49af-868e-8f06fcb97385",
+   "identifiant": "L1-000007",
+   "nom": "DÉMO Abla Gbedevi",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 07",
+   "actif": true,
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "cantons": {
+    "nom": "Lolan"
+   },
+   "assujettissements": [
+    {
+     "montant": 15000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Gare routière de Sanvee Condji",
+      "numero": "B01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a0e71648-c2cd-4932-b95d-4e727753230a",
+   "identifiant": "L1-000008",
+   "nom": "DÉMO Edem Kpodar",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 08",
+   "actif": true,
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "cantons": {
+    "nom": "Lolan"
+   },
+   "assujettissements": [
+    {
+     "montant": 15000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Gare routière de Sanvee Condji",
+      "numero": "B02"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c649efd3-c145-4512-8b34-2b5927e58ef2",
+   "identifiant": "L1-000009",
+   "nom": "DÉMO Sena Amouzou",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 09",
+   "actif": true,
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "cantons": {
+    "nom": "Lolan"
+   },
+   "assujettissements": [
+    {
+     "montant": 15000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Gare routière de Sanvee Condji",
+      "numero": "B03"
+     }
+    }
+   ]
+  },
+  {
+   "id": "71c40383-321d-48cf-be1f-7da3f1c35c68",
+   "identifiant": "L1-000010",
+   "nom": "DÉMO Mawuli Adjovi",
+   "nature": "personne",
+   "telephone": "+228 00 00 00 10",
+   "actif": true,
+   "canton_id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "cantons": {
+    "nom": "Lolan"
+   },
+   "assujettissements": [
+    {
+     "montant": 15000,
+     "periodicite": "mois",
+     "types_recette": {
+      "libelle": "Location de boutiques et salles communales"
+     },
+     "biens": {
+      "site": "DÉMO Gare routière de Sanvee Condji",
+      "numero": "B04"
+     }
+    }
+   ]
+  }
+ ],
+ "cantons": [
+  {
+   "id": "6285dae3-0528-493b-8023-928000539d19",
+   "nom": "Glidji"
+  },
+  {
+   "id": "28ac3f7a-c700-464d-9650-f69028aa39cc",
+   "nom": "Lolan"
+  },
+  {
+   "id": "22552a27-6f98-43dc-a5e6-f3a265e19858",
+   "nom": "Nlessi"
+  }
+ ],
+ "recettes": [
+  {
+   "code": "LOC",
+   "libelle": "Location de boutiques et salles communales",
+   "periodicite": "mois",
+   "tarif_reference": "3 000 à 35 000 F par mois selon le marché et la catégorie ; salles 60 000 à 130 000 F par jour"
+  },
+  {
+   "code": "RODP",
+   "libelle": "Occupation du domaine public",
+   "periodicite": "annee",
+   "tarif_reference": "Selon la surface, fixé par délibération ; échéance au 1er trimestre"
+  },
+  {
+   "code": "TSP",
+   "libelle": "Taxe sur la publicité",
+   "periodicite": "annee",
+   "tarif_reference": "Selon type, surface et nombre de faces ; échéance au 1er trimestre"
+  },
+  {
+   "code": "PLT",
+   "libelle": "Location de terrain",
+   "periodicite": "annee",
+   "tarif_reference": "300 F par m² et par an"
+  },
+  {
+   "code": "RCARR",
+   "libelle": "Exploitation de carrières et mines",
+   "periodicite": "mois",
+   "tarif_reference": "Sable : 50 000, 100 000 ou 200 000 F par mois ; au plus tard le 5 du mois suivant"
+  },
+  {
+   "code": "POMPE",
+   "libelle": "Taxe sur les pompes à carburant",
+   "periodicite": "mois",
+   "tarif_reference": "5 000 F par pistolet et par mois"
+  },
+  {
+   "code": "GAB",
+   "libelle": "Taxe sur les distributeurs de billets",
+   "periodicite": "annee",
+   "tarif_reference": "100 000 F par appareil et par an ; échéance au 1er trimestre"
+  },
+  {
+   "code": "ACCOST",
+   "libelle": "Droit d'accostage",
+   "periodicite": "annee",
+   "tarif_reference": "Installation 5 000 à 20 000 F, puis 10 000 à 50 000 F par an selon la catégorie"
+  }
+ ],
+ "caisses": [
+  {
+   "nombre": 2,
+   "encaisse": 20000,
+   "agent_id": "a-c02",
+   "agent": "DÉMO Ayélé Collectrice",
+   "code_agent": "C02",
+   "role": "collecteur",
+   "jour": "2026-11-03",
+   "versement_id": "v0",
+   "montant_verse": 19000,
+   "montant_attendu": 20000,
+   "verse_le": null,
+   "ecart": -1000
+  },
+  {
+   "nombre": 1,
+   "encaisse": 5000,
+   "agent_id": "a-c01",
+   "agent": "DÉMO Kodjo Collecteur",
+   "code_agent": "C01",
+   "role": "collecteur",
+   "jour": "2026-11-03",
+   "versement_id": null,
+   "montant_verse": null,
+   "montant_attendu": null,
+   "verse_le": null,
+   "ecart": null
+  },
+  {
+   "nombre": 1,
+   "encaisse": 5000,
+   "agent_id": "a-r01",
+   "agent": "DÉMO Régie",
+   "code_agent": "R01",
+   "role": "collecteur",
+   "jour": "2026-11-03",
+   "versement_id": "v2",
+   "montant_verse": 5000,
+   "montant_attendu": 5000,
+   "verse_le": null,
+   "ecart": 0
+  }
+ ]
+}

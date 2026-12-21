@@ -1,6 +1,29 @@
-# Collecteur Lacs 1
+# Recettes Lacs 1
 
-Application des collecteurs de la commune des Lacs 1 (Aného) pour encaisser les taxes non fiscales, avec ou sans réseau.
+Logiciel de collecte des taxes non fiscales de la commune des Lacs 1 (Aného). Une seule base de code, une seule base de données, trois interfaces :
+
+| Interface | Pour qui | Adresse |
+| --- | --- | --- |
+| Collecteur | Collecteurs et régie, sur téléphone, avec ou sans réseau | `index.html` (et l'APK Android) |
+| Supervision | Régie, service finance, receveur, maire, comité de suivi, sur ordinateur | `supervision.html` |
+| Espace contribuable | Les contribuables, avec leur identifiant et un code secret | à venir |
+
+## Supervision
+
+| Page | Contenu | Qui peut agir |
+| --- | --- | --- |
+| Tableau de bord | Taux de recouvrement, encaissé du mois, retards, points à contrôler, encaissements par jour, recouvrement par recette et par canton, encaissé par agent | lecture pour tous |
+| Encaissements | Tous les paiements du mois, filtres, export Excel | annulation motivée : régie, finance |
+| Caisses des agents | Espèces encaissées par agent et par jour, argent remis, écart | saisie du versement : régie (jamais le sien) |
+| Retards | Contribuables en retard, du plus gros montant au plus petit, export Excel | lecture |
+| Contribuables | Liste, fiche (avis et paiements) | création, téléphone : régie, finance |
+| Anomalies | Trop perçus et autres cas à régler | règlement motivé : régie, finance |
+| Avis et pénalités | Émission des avis du mois, pénalités de retard | avis : régie, finance ; pénalités : finance |
+| Journal | 300 dernières opérations sensibles | lecture : maire, finance, receveur, comité |
+
+Les droits sont appliqués par la base de données elle même ; l'interface ne fait que masquer les boutons inutiles.
+
+## Application collecteur
 
 Une seule base de code donne deux versions :
 
@@ -30,7 +53,7 @@ La base de données est le projet Supabase `aneho-taxes-demo`.
 5. Si l'avis a été payé ailleurs entre temps, l'argent reçu est quand même enregistré, avec une anomalie à régulariser par la régie.
 6. La déconnexion est bloquée tant que des encaissements attendent. Un autre agent ne peut pas se connecter sur le téléphone tant que ceux du précédent ne sont pas envoyés.
 
-## Créer un compte collecteur
+## Créer un compte (collecteur ou supervision)
 
 1. Supabase, projet `aneho-taxes-demo` : Authentication > Users > Add user > Create new user. Saisir l'adresse et le mot de passe, cocher « Auto Confirm User ».
 2. SQL Editor : rattacher ce compte à la commune, avec un code agent unique (2 à 6 lettres ou chiffres).
@@ -42,7 +65,7 @@ from auth.users u, public.communes c
 where u.email = 'adresse@du.collecteur' and c.code = 'L1';
 ```
 
-Rôles possibles : `collecteur`, `regie`, `finance`, `receveur`, `maire`, `comite`. Seuls `collecteur` et `regie` peuvent ouvrir cette application.
+Rôles possibles : `collecteur`, `regie`, `finance`, `receveur`, `maire`, `comite`. L'application collecteur accepte `collecteur` et `regie` ; la supervision accepte tous les rôles sauf `collecteur`. Le code agent n'est obligatoire que pour encaisser.
 
 ## Développement
 
@@ -51,7 +74,8 @@ npm install
 npm run dev        # version de travail sur http://localhost:5173
 npm run build      # version de production dans dist/
 npm run preview    # sert dist/ sur http://localhost:4173
-python3 tests/e2e.py   # test de bout en bout avec un faux serveur Supabase
+python3 tests/e2e.py               # test de l'application collecteur (faux serveur Supabase)
+python3 tests/e2e_supervision.py   # test de la supervision, rôle par rôle
 ```
 
 Le schéma de la base est dans `supabase/migrations/`, dans l'ordre d'application.
