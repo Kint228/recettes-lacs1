@@ -26,7 +26,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      # Le SDK Android est déjà installé sur les machines ubuntu de GitHub (ANDROID_HOME)
+      - name: Vérifier le SDK Android
+        run: echo "SDK Android : $ANDROID_HOME" && ls "$ANDROID_HOME"
 
       - name: Installer et compiler la version web
         run: |
