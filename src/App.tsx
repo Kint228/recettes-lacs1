@@ -3,6 +3,8 @@ import * as local from './stockage'
 import * as serveur from './serveur'
 import { date, dateHeure, heure, jourLome, libelleStatut, lienSms, montant, telephoneLien, texteRecu } from './format'
 import type { Avis, Contribuable, Encaissement, Profil } from './types'
+import ChoisirMotDePasse from './ChoisirMotDePasse'
+import { erreurLien, typeLien } from './lienAuth'
 
 type Ecran =
   | { nom: 'accueil' }
@@ -19,6 +21,7 @@ export default function App() {
   const [attente, setAttente] = useState(0)
   const [synchro, setSynchro] = useState<{ quand?: string; enCours: boolean; message?: string }>({ enCours: false })
   const [version, setVersion] = useState(0) // force le rechargement des listes après une synchro
+  const [choixMdp, setChoixMdp] = useState<'oui' | 'fait' | null>(typeLien ? 'oui' : null)
 
   const rafraichirAttente = useCallback(async () => setAttente((await local.enAttente()).length), [])
 
@@ -61,8 +64,17 @@ export default function App() {
   }, [profil, lancerSynchro])
 
   if (profil === undefined) return <div className="chargement">Chargement…</div>
+  if (choixMdp === 'oui') {
+    return (
+      <div className="connexion">
+        <ChoisirMotDePasse client={serveur.supabase} invitation={typeLien === 'invite'} classeBouton="principal"
+          onFait={async () => { await serveur.supabase.auth.signOut(); setChoixMdp('fait'); setProfil(null) }} />
+      </div>
+    )
+  }
   if (profil === null) {
-    return <Connexion onConnecte={async (p) => { setProfil(p); await lancerSynchro() }} />
+    return <Connexion message={choixMdp === 'fait' ? 'Mot de passe enregistré. Connectez vous.' : undefined}
+      onConnecte={async (p) => { setProfil(p); setChoixMdp(null); await lancerSynchro() }} />
   }
 
   const retour = () => setEcran({ nom: 'accueil' })
@@ -130,10 +142,10 @@ export default function App() {
 }
 
 /* ---------------- Connexion ---------------- */
-function Connexion({ onConnecte }: { onConnecte: (p: Profil) => void }) {
+function Connexion({ onConnecte, message }: { onConnecte: (p: Profil) => void; message?: string }) {
   const [email, setEmail] = useState('')
   const [mdp, setMdp] = useState('')
-  const [erreur, setErreur] = useState('')
+  const [erreur, setErreur] = useState(erreurLien ?? '')
   const [enCours, setEnCours] = useState(false)
 
   return (
@@ -141,6 +153,7 @@ function Connexion({ onConnecte }: { onConnecte: (p: Profil) => void }) {
       <img src="./icone.svg" alt="" className="connexion-logo" />
       <h1>Collecteur</h1>
       <p className="discret">Commune des Lacs 1 · Aného</p>
+      {message && <p className="ok-texte">{message}</p>}
       <form
         onSubmit={async (ev) => {
           ev.preventDefault()

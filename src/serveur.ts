@@ -1,3 +1,4 @@
+import './lienAuth' // doit rester le premier import : lit le lien avant Supabase
 // Échanges avec Supabase : connexion, téléchargement du référentiel, envoi des encaissements.
 import { createClient } from '@supabase/supabase-js'
 import { DELAI_RESEAU_MS, SUPABASE_KEY, SUPABASE_URL } from './config'

@@ -97,3 +97,4 @@ td > .lien-inline:first-child { margin-left: 0; }
   .sup-contenu { padding: 1rem; }
 }
 .fiche-entete h2 { font-size: 1.35rem; margin-bottom: 0.2rem; }
+.choix-mdp { display: flex; flex-direction: column; gap: 0.9rem; text-align: left; } .choix-mdp h1, .choix-mdp > .discret { text-align: center; }

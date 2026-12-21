@@ -3,6 +3,8 @@ import * as api from './api'
 import { BarresJours, Dialogue, Etat, Indicateur, Recouvrement, exporterCsv, useDonnees } from './composants'
 import { date, dateHeure, heure, libelleStatut, montant } from '../format'
 import type { Profil, Role } from '../types'
+import ChoisirMotDePasse from '../ChoisirMotDePasse'
+import { erreurLien, typeLien } from '../lienAuth'
 
 type Page = 'tableau' | 'encaissements' | 'retards' | 'contribuables' | 'caisses' | 'anomalies' | 'avis' | 'journal'
 const PAGES: { id: Page; titre: string; visible: (r: Role) => boolean }[] = [
@@ -28,11 +30,20 @@ export default function Supervision() {
   const [page, setPage] = useState<Page>('tableau')
   const [mois, setMois] = useState(aujourdhui().slice(0, 7))
   const [ficheId, setFicheId] = useState<string | null>(null)
+  const [choixMdp, setChoixMdp] = useState(typeLien !== null)
 
   useEffect(() => { api.profil().then(setProfil).catch(() => setProfil(null)) }, [])
   const periode = useMemo(() => bornesMois(mois), [mois])
 
   if (profil === undefined) return <div className="sup-chargement">Chargement…</div>
+  if (choixMdp) {
+    return (
+      <div className="sup-connexion">
+        <ChoisirMotDePasse client={api.sb} invitation={typeLien === 'invite'} classeBouton="bouton-principal large"
+          onFait={() => { setChoixMdp(false); api.profil().then(setProfil).catch(() => setProfil(null)) }} />
+      </div>
+    )
+  }
   if (profil === null) return <Connexion onConnecte={setProfil} />
   if (!api.ROLES_SUPERVISION.includes(profil.role)) {
     return (
@@ -87,7 +98,7 @@ export default function Supervision() {
 /* ---------------- Connexion ---------------- */
 function Connexion({ onConnecte }: { onConnecte: (p: Profil) => void }) {
   const [email, setEmail] = useState(''); const [mdp, setMdp] = useState('')
-  const [erreur, setErreur] = useState(''); const [enCours, setEnCours] = useState(false)
+  const [erreur, setErreur] = useState(erreurLien ?? ''); const [enCours, setEnCours] = useState(false)
   return (
     <div className="sup-connexion">
       <img src="./icone.svg" alt="" className="sup-logo" />

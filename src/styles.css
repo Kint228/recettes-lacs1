@@ -79,3 +79,4 @@ button:disabled { opacity: 0.5; }
 .connexion { max-width: 420px; margin: 0 auto; padding: 3rem 1.25rem; text-align: center; }
 .connexion form { text-align: left; margin-top: 1.5rem; }
 .connexion-logo { width: 84px; height: 84px; }
+.choix-mdp { text-align: left; } .choix-mdp h1 { text-align: center; } .choix-mdp > .discret { text-align: center; margin-bottom: 1.2rem; }

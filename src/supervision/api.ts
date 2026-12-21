@@ -1,3 +1,4 @@
+import '../lienAuth' // doit rester le premier import : lit le lien avant Supabase
 // Accès aux données pour la supervision. Les droits réels sont appliqués par la base
 // (règles d'accès et fonctions) : l'interface ne fait que masquer ce qu'un rôle ne peut pas faire.
 import { createClient } from '@supabase/supabase-js'
